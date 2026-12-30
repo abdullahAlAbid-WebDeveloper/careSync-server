@@ -1,15 +1,15 @@
-// import { Router } from "express";
-// import { requireAuth, requireRole } from "../auth/auth.middleware.js";
-// import {
-//   createAppointmentHandler,
-//   getMyAppointmentsHandler,
-// } from "./appointment.controller.js";
+import { Router } from "express";
+import { requireAuth, requireRole } from "../auth/auth.middleware.js";
+import {
+  createAppointmentHandler,
+  getMyAppointmentsHandler,
+} from "./appointment.controller.js";
 
-// const appointmentRouter = Router();
+const appointmentRouter = Router();
 
-// appointmentRouter.use(requireAuth, requireRole("patient"));
+appointmentRouter.use(requireAuth, requireRole("patient"));
 
-// appointmentRouter.post("/", createAppointmentHandler);
-// appointmentRouter.get("/me", getMyAppointmentsHandler);
+appointmentRouter.post("/", createAppointmentHandler);
+appointmentRouter.get("/me", getMyAppointmentsHandler);
 
-// export default appointmentRouter;
+export default appointmentRouter;
